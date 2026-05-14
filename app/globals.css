@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html, body {
+  background: #0a0d12;
+  color: #e9eef7;
+  min-height: 100%;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: ui-serif, Georgia, "Cinzel", serif;
+  letter-spacing: 0.02em;
+}
+
+.tile-glyph {
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Noto Sans Symbols2", sans-serif;
+}
+
+/* Tile component visuals — drawn with CSS so we don't ship any image assets. */
+.tile {
+  position: absolute;
+  border-radius: 8px;
+  user-select: none;
+  transition: transform 120ms ease, filter 120ms ease, box-shadow 120ms ease, opacity 200ms ease;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: 700;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tile.locked {
+  cursor: not-allowed;
+  filter: brightness(0.55) saturate(0.6);
+}
+
+.tile.locked:hover {
+  transform: none;
+}
+
+.tile.free:hover {
+  transform: translateY(-3px) scale(1.03);
+  filter: brightness(1.08);
+}
+
+.tile.selected {
+  outline: 3px solid #ffe79a;
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.6), 0 0 24px 4px rgba(241, 200, 118, 0.35);
+}
+
+.tile.hint {
+  outline: 3px solid #46c8ff;
+  animation: hintpulse 1.4s ease-in-out infinite;
+}
+
+@keyframes hintpulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(70,200,255,0.6); }
+  50% { box-shadow: 0 0 0 8px rgba(70,200,255,0); }
+}
+
+.tile.removing {
+  animation: tilepop 250ms ease-in forwards;
+  pointer-events: none;
+}
+
+@keyframes tilepop {
+  0% { transform: scale(1); opacity: 1; }
+  60% { transform: scale(1.18); filter: brightness(1.5); }
+  100% { transform: scale(0.4); opacity: 0; }
+}
+
+.board-grain {
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,0.04), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(255,255,255,0.04), transparent 40%);
+}
+
+/* Subtle vertical gradient under nav for separation */
+.nav-shadow {
+  box-shadow: 0 6px 28px -8px rgba(0,0,0,0.6);
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 font-medium transition;
+  background: linear-gradient(180deg, #f1c876 0%, #d4a04a 100%);
+  color: #1a1206;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.4) inset, 0 6px 18px -6px rgba(212,160,74,0.5);
+}
+.btn-primary:hover { filter: brightness(1.05); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 font-medium transition;
+  background: rgba(255,255,255,0.04);
+  color: #e9eef7;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.08); }
+
+.btn-danger {
+  @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 font-medium transition;
+  background: linear-gradient(180deg, #e0606b 0%, #b53942 100%);
+  color: #fff;
+}
+
+.card {
+  @apply rounded-2xl;
+  background: linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.02) 100%);
+  border: 1px solid rgba(255,255,255,0.07);
+  box-shadow: 0 10px 30px -10px rgba(0,0,0,0.6);
+}
+
+.kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #20283a;
+  border: 1px solid #2a3142;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: #cfd6e6;
+}
+
+.scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+
+@media (max-width: 640px) {
+  .hide-mobile { display: none; }
+}

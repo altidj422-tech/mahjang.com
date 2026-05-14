@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git init *)",
+      "Bash(npm install *)",
+      "Bash(ps -o pid,etime,stat,command -p 89696)",
+      "Bash(npx tsc *)",
+      "Bash(npx next *)",
+      "Bash(git add *)",
+      "Bash(git -c user.email=you@mahjong.com -c user.name=\"mahjong.com\" commit -m \"Initial mahjong.com — Level 4 + all requested features\" -q)"
+    ]
+  }
+}
