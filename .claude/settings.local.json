@@ -7,7 +7,9 @@
       "Bash(npx tsc *)",
       "Bash(npx next *)",
       "Bash(git add *)",
-      "Bash(git -c user.email=you@mahjong.com -c user.name=\"mahjong.com\" commit -m \"Initial mahjong.com — Level 4 + all requested features\" -q)"
+      "Bash(git -c user.email=you@mahjong.com -c user.name=\"mahjong.com\" commit -m \"Initial mahjong.com — Level 4 + all requested features\" -q)",
+      "Bash(gh auth *)",
+      "Bash(git commit *)"
     ]
   }
 }
